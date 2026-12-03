@@ -184,7 +184,7 @@ release designation.
 ### Cargo CLI package
 
 On stable tags, **Cargo Publish** publishes the Rust SDK (`lancedb`) and then
-tests the CLI crate (`lancedb-tools`) against that exact SDK version on
+tests the CLI crate (`lancedb-cli`) against that exact SDK version on
 crates.io. The test unpacks the `.crate` outside the workspace, runs
 `cargo install --locked` in a temporary install directory, and checks
 `lancedb --version` and `lancedb profile list`. Publishing the CLI crate is a

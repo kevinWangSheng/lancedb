@@ -112,7 +112,7 @@ jobs:
       - name: Build macOS CLI
         if: runner.os == 'macOS'
         run: |
-          cargo build --locked --release -p lancedb-tools --bin lancedb --target "$CLI_TARGET"
+          cargo build --locked --release -p lancedb-cli --bin lancedb --target "$CLI_TARGET"
           strip -S "target/$CLI_TARGET/release/lancedb"
           # Stripping can invalidate the linker's ad-hoc signature on Apple Silicon.
           codesign --force --sign - "target/$CLI_TARGET/release/lancedb"

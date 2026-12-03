@@ -1,6 +1,6 @@
 # LanceDB CLI
 
-The `lancedb-tools` crate builds the `lancedb` executable. It opens a SQL
+The `lancedb-cli` crate builds the `lancedb` executable. It opens a SQL
 shell, executes SQL files, and manages authentication and connection profiles.
 
 Building from source requires Rust, a C/C++ toolchain, CMake, and the Protocol

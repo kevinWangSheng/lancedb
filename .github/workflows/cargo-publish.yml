@@ -52,11 +52,11 @@ jobs:
       - name: Install from the standalone CLI crate
         run: |
           version=${GITHUB_REF_NAME#v}
-          cargo package --locked --no-verify -p lancedb-tools --target-dir "$RUNNER_TEMP/cargo-target"
+          cargo package --locked --no-verify -p lancedb-cli --target-dir "$RUNNER_TEMP/cargo-target"
           toolchain=$(rustup show active-toolchain | cut -d' ' -f1)
           cd "$RUNNER_TEMP"
-          tar -xzf "cargo-target/package/lancedb-tools-$version.crate"
-          cargo "+$toolchain" install --locked --path "lancedb-tools-$version" --root cli-install
+          tar -xzf "cargo-target/package/lancedb-cli-$version.crate"
+          cargo "+$toolchain" install --locked --path "lancedb-cli-$version" --root cli-install
           cli-install/bin/lancedb --version | grep -Fx "lancedb $version"
           cli-install/bin/lancedb profile list | grep -w local
 
