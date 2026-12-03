@@ -38,5 +38,5 @@ LINKER
     export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=/tmp/cli-linker
 fi
 
-cargo build --locked --release -p lancedb-cli --bin lancedb --target "$CLI_TARGET"
+cargo build --locked --release -p lancedb-tools --bin lancedb --target "$CLI_TARGET"
 strip "target/$CLI_TARGET/release/lancedb"

@@ -84,7 +84,7 @@ class PackageCliTest(unittest.TestCase):
         version = cli.release_version(cli.ROOT, "")
         self.assertIn(entry["search"].format(current_version=version), manifest)
         lock = tomllib.loads((cli.ROOT / "Cargo.lock").read_text())
-        package = next(p for p in lock["package"] if p["name"] == "lancedb-cli")
+        package = next(p for p in lock["package"] if p["name"] == "lancedb-tools")
         self.assertEqual(package["version"], version)
 
     def test_archive_layout_permissions_and_isolated_smoke_test(self):
